@@ -21,7 +21,7 @@ Finora solo FLUX.2 klein 4B è stato misurato su un computer reale (Apple M2, 8 
 
 ## Installazione
 
-> La prima versione è in prova, soprattutto su Windows. Finché non compare nella pagina Releases, puoi [avviare imgDOT dai sorgenti](README.md#run-from-source).
+> La versione Windows è un'anteprima: supera i controlli automatici, ma non è ancora stata usata su un vero PC. Se qualcosa non funziona, [segnalalo qui](https://github.com/imgdot-app/imgdot/issues).
 
 Scarica l'ultima versione dalla [pagina Releases](https://github.com/imgdot-app/imgdot/releases). I pacchetti non sono firmati con un certificato a pagamento, quindi la prima volta il sistema chiede conferma:
 

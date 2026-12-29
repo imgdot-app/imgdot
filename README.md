@@ -36,7 +36,7 @@ So far only FLUX.2 klein has been measured on real hardware (Apple M2, 8 GB). Th
 
 ## Install
 
-> The first release is being tested, on Windows in particular. Until it appears on the Releases page, you can [run imgDOT from source](#run-from-source).
+> The Windows version is a preview: it passes the automated checks but hasn't been used on a real PC yet. If something doesn't work, please [open an issue](https://github.com/imgdot-app/imgdot/issues).
 
 Get the latest version from the [Releases page](https://github.com/imgdot-app/imgdot/releases).
 
