@@ -54,6 +54,12 @@ Un file `catalog.local.json` nella radice può cambiare i file di un modello sol
 
 Solo FLUX.2 klein 4B è stato misurato davvero, su un M2 con 8 GB. Le soglie degli altri modelli sono stime ricavate dal peso dei file.
 
+## Grafica dell'installazione
+
+`node brand/build-installer.mjs` ridisegna lo sfondo del DMG e le immagini dell'installatore Windows, con la trama e i colori dell'app.
+`macos/dmg.swift` scrive la finestra del DMG senza passare dal Finder; `windows/setup.iss` richiede Inno Setup 6.7.
+A ogni compilazione GitHub Actions allega le schermate vere dei due sistemi (`schermate-mac`, `schermate-windows`): vanno guardate prima di pubblicare.
+
 ## Pubblicare una versione
 
 1. aggiorna `version` in `package.json`;

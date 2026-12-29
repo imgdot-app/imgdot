@@ -52,5 +52,5 @@ jobs:
       - uses: actions/download-artifact@v6
         with: { path: out, pattern: pacchetto-*, merge-multiple: true }
       # Una bozza: la pubblica una persona, dopo aver provato i pacchetti.
-      - run: gh release create "$GITHUB_REF_NAME" out/* --draft --title "imgDOT ${GITHUB_REF_NAME#v}" --generate-notes -R "$GITHUB_REPOSITORY"
+      - run: gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" || gh release create "$GITHUB_REF_NAME" out/* --draft --title "imgDOT ${GITHUB_REF_NAME#v}" --generate-notes -R "$GITHUB_REPOSITORY"
         env: { GH_TOKEN: "${{ github.token }}" }
