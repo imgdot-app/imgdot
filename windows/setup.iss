@@ -73,13 +73,84 @@ de.FinishedHeadingLabel=Alles bereit.
 de.FinishedLabel=Öffne imgDOT und beschreibe ein Bild so, wie du es jemandem erzählen würdest.
 de.FinishedLabelNoIcons=Öffne imgDOT und beschreibe ein Bild so, wie du es jemandem erzählen würdest.
 de.ClickFinish=
+en.WizardSelectTasks=One last choice
+en.SelectTasksDesc=Then imgDOT installs by itself.
+en.SelectTasksLabel2=Do you want an icon on your desktop?
+en.WizardInstalling=Installing
+en.InstallingLabel=This takes less than a minute.
+it.WizardSelectTasks=Un’ultima scelta
+it.SelectTasksDesc=Poi imgDOT si installa da sola.
+it.SelectTasksLabel2=Vuoi un’icona sul desktop?
+it.WizardInstalling=Installazione
+it.InstallingLabel=Ci vuole meno di un minuto.
+es.WizardSelectTasks=Una última elección
+es.SelectTasksDesc=Después, imgDOT se instala sola.
+es.SelectTasksLabel2=¿Quieres un icono en el escritorio?
+es.WizardInstalling=Instalación
+es.InstallingLabel=Tarda menos de un minuto.
+fr.WizardSelectTasks=Un dernier choix
+fr.SelectTasksDesc=Ensuite, imgDOT s’installe toute seule.
+fr.SelectTasksLabel2=Voulez-vous une icône sur le bureau ?
+fr.WizardInstalling=Installation
+fr.InstallingLabel=Cela prend moins d’une minute.
+de.WizardSelectTasks=Eine letzte Auswahl
+de.SelectTasksDesc=Danach installiert sich imgDOT von selbst.
+de.SelectTasksLabel2=Möchtest du ein Symbol auf dem Desktop?
+de.WizardInstalling=Installation
+de.InstallingLabel=Das dauert weniger als eine Minute.
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 [Files]
 Source: "..\dist\imgDOT\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+Source: "art\progress-*.bmp"; Flags: dontcopy
 [Icons]
 Name: "{autoprograms}\imgDOT"; Filename: "{app}\imgDOT.exe"
 Name: "{autodesktop}\imgDOT"; Filename: "{app}\imgDOT.exe"; Tasks: desktopicon
 [Run]
 Filename: "{app}\imgDOT.exe"; Description: "{cm:LaunchProgram,imgDOT}"; Flags: nowait postinstall skipifsilent
 ; Immagini, modelli e addestramenti stanno in %LOCALAPPDATA%\imgDOT e non vengono toccati dalla disinstallazione.
+
+[Code]
+var
+  Lit: TPanel;
+
+{ Una striscia di pallini larga quanto la barra di avanzamento di serie, che resta nascosta. }
+procedure AddDots(Parent: TWinControl; Name: String; X, Y: Integer);
+var
+  Image: TBitmapImage;
+begin
+  if IsDarkInstallMode then Name := Name + '-dark.bmp' else Name := Name + '-light.bmp';
+  ExtractTemporaryFile(Name);
+  Image := TBitmapImage.Create(WizardForm);
+  Image.Parent := Parent;
+  Image.Stretch := True;
+  Image.SetBounds(X, Y, WizardForm.ProgressGauge.Width, WizardForm.ProgressGauge.Width * 20 div 512);
+  Image.Bitmap.LoadFromFile(ExpandConstant('{tmp}\') + Name);
+end;
+
+procedure InitializeWizard;
+var
+  Bar: TNewProgressBar;
+begin
+  Bar := WizardForm.ProgressGauge;
+  AddDots(Bar.Parent, 'progress-off', Bar.Left, Bar.Top);
+  Lit := TPanel.Create(WizardForm);
+  Lit.Parent := Bar.Parent;
+  Lit.BevelOuter := bvNone;
+  Lit.SetBounds(Bar.Left, Bar.Top, 0, Bar.Width * 20 div 512);
+  AddDots(Lit, 'progress-on', 0, 0);
+  Bar.Visible := False;
+  WizardForm.FilenameLabel.Visible := False;
+end;
+
+{ I pallini si accendono interi, mai a metà. }
+procedure CurInstallProgressChanged(CurProgress, MaxProgress: Integer);
+begin
+  if MaxProgress >= 32 then
+    Lit.Width := (CurProgress div (MaxProgress div 32)) * WizardForm.ProgressGauge.Width div 32;
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall);
+end;

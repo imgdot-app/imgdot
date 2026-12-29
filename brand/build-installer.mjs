@@ -79,14 +79,22 @@ const png = (file, w, h, body, sizes) => {
 /* ---------- Windows: installatore, chiaro e scuro ---------- */
 // La pagina è 596×432; il pannello a sinistra di benvenuto e fine è 202×386, in alto. Trama e pannello usano la stessa griglia, quindi combaciano.
 for (const dark of [false, true]) {
-  const W = 596, H = 432, PW = 202, PH = 386, step = 11, name = dark ? 'dark' : 'light';
-  const mark = logo(`logo-${name}.svg`, PW / 2 - 62, 262, 124);
-  const sidebar = { step, dark, quiet: [[PW / 2 - 62, 262, 124, mark.h, 58], [step * 9 - 53, step * 15 - 53, 106, 106, 46]], keep: (x) => smooth((PW - 4 - x) / 70), strength: 0.95 };
-  const panel = field(PW, PH, sidebar) + globe(step * 9, step * 15, 53, step, dark) + mark.body;
+  const W = 596, H = 432, PW = 202, PH = 386, step = 11, name = dark ? 'dark' : 'light', bg = dark ? '#0d0d0f' : '#fcfbf9';
+  const mark = logo(`logo-${name}.svg`, PW / 2 - 62, 262, 124), sign = [PW / 2 - 62, 262, 124, mark.h, 58], ball = [step * 9 - 53, step * 15 - 53, 106, 106, 46];
+  // Angolo in basso a sinistra: c'è in tutte le pagine e svanisce piano verso l'alto e verso i pulsanti. Il pannello gli lascia il posto.
+  const corner = (x, y) => smooth((y - 318) / 110) * smooth((262 - x) / 190), side = (x) => smooth((PW - 4 - x) / 70);
+  const panel = field(PW, PH, { step, dark, quiet: [sign, ball], keep: (x, y) => side(x) * (1 - corner(x, y)), strength: 0.95 }) + globe(step * 9, step * 15, 53, step, dark) + mark.body;
   png(`windows/art/panel-${name}`, PW, PH, panel, [['', 3]]);
-  // Sotto il pannello la trama continua, poi svanisce prima dei pulsanti: dietro ai testi delle pagine non c'è nulla.
-  const foot = field(W, H, { step, dark, keep: (x, y) => (y < PH ? 0 : smooth((PW - 4 - x) / 70)), strength: 0.95 });
-  png(`windows/art/back-${name}`, W, H, `<rect width="${W}" height="${H}" fill="${dark ? '#0d0d0f' : '#fcfbf9'}"/>${foot}`, [['', 2]]);
+  png(`windows/art/back-${name}`, W, H, `<rect width="${W}" height="${H}" fill="${bg}"/>${field(W, H, { step, dark, quiet: [sign], keep: corner })}`, [['', 2]]);
+  // Avanzamento: 32 pallini che si accendono uno dopo l'altro.
+  const BW = 512, BH = 20, row = (draw) => `<rect width="${BW}" height="${BH}" fill="${bg}"/>${Array.from({ length: 32 }, (_, i) => draw(16 * i + 8, i / 31)).join('')}`;
+  png(`windows/art/progress-off-${name}`, BW, BH, row((x) => dot(x, BH / 2, 2, dark ? '#3a3a42' : '#d3d6de')), [['', 2]]);
+  png(`windows/art/progress-on-${name}`, BW, BH, row((x, p) => dot(x, BH / 2, 4.6, tone(0.24 + 0.4 * p))), [['', 2]]);
+  for (const k of ['off', 'on']) { // Inno Setup carica da codice solo immagini BMP
+    const f = path.join(root, `windows/art/progress-${k}-${name}`);
+    execFileSync('sips', ['-s', 'format', 'bmp', `${f}.png`, '--out', `${f}.bmp`], { stdio: 'ignore' });
+    fs.rmSync(`${f}.png`);
+  }
 }
 const pictogram = fs.readFileSync(path.join(root, 'brand/logo-dark.svg'), 'utf8').match(/<g fill="#3d8dff">([\s\S]*?)<\/g>/)[0];
 png('windows/art/mark', 58, 58, `<g transform="translate(5 5) scale(${48 / 201.6})">${pictogram}</g>`, [['', 4]]);

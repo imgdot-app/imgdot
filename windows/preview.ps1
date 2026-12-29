@@ -26,9 +26,9 @@ Theme 1
 Start-Process $setup '/LANG=it'; Start-Sleep 7; Shot '3-benvenuto-chiaro'
 Enter; Shot '4-scelte-chiaro'
 Enter; Shot '5-installazione'
-$app = "$env:LOCALAPPDATA\Programs\imgDOT\imgDOT.exe"
-for ($i = 0; $i -lt 60 -and -not (Test-Path "$env:LOCALAPPDATA\Programs\imgDOT\unins000.dat"); $i++) { Start-Sleep 1 }
-Start-Sleep 4; Shot '6-fine'
+# Il collegamento nel menu Start è tra le ultime cose create: prima di allora non bisogna premere nulla.
+for ($i = 0; $i -lt 90 -and -not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\imgDOT.lnk"); $i++) { Start-Sleep 1; if ($i -eq 3) { Shot '5b-installazione' } }
+Start-Sleep 8; Shot '6-fine'
 Enter; Start-Sleep 5; Shot '7-app-apertura'
 Start-Sleep 14; Shot '8-app-lingua'
 Enter; Start-Sleep 4; Shot '9-app-modelli'
