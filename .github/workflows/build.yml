@@ -1,4 +1,4 @@
-# Prove a ogni modifica; con un'etichetta v1.2.3 crea anche i pacchetti e li allega a una bozza di release.
+# A ogni modifica prova il codice e crea i pacchetti, un lavoro per sistema; con un'etichetta v1.2.3 li allega a una bozza di release.
 name: build
 on:
   push: { branches: [main], tags: ['v*'] }
@@ -6,22 +6,13 @@ on:
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
-  test:
-    strategy: { fail-fast: false, matrix: { os: [macos-26, windows-latest] } }
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 24 }
-      - run: npm test
   mac:
-    needs: test
-    if: github.event_name != 'pull_request'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
+      - run: npm test
       - run: node scripts/fetch.mjs pacchetto
       - run: zsh macos/build.sh pacchetto
       - run: node scripts/check.mjs dist/imgDOT.app/Contents/Resources/node dist/imgDOT.app/Contents/Resources/app
@@ -35,13 +26,12 @@ jobs:
         if: always()
         with: { name: schermate-mac, path: schermate, if-no-files-found: ignore }
   windows:
-    needs: test
-    if: github.event_name != 'pull_request'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
+      - run: npm test
       - run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
       - run: ./windows/build.ps1
       - run: node scripts/check.mjs dist/imgDOT/app/node.exe dist/imgDOT/app
