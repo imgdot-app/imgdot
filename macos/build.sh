@@ -79,5 +79,10 @@ rm -rf "$VOL/.fseventsd" "$VOL/.Trashes"
 sync
 for i in 1 2 3 4 5; do hdiutil detach -quiet "$VOL" && break; sleep 1; done
 hdiutil convert -quiet "$TMP/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$DMG"
-"$TMP/dmgtool" icona "$DMG" "$RES/$ICON.icns" # resta finché il file non viaggia: scaricandolo, il browser non la conserva
-echo "Creato: $DMG"
+# L'icona sul file non sopravvive a un download diretto, dentro uno zip sì: si distribuiscono entrambi.
+mkdir "$TMP/zip"
+cp "$DMG" "$TMP/zip/imgDOT.dmg"
+"$TMP/dmgtool" icona "$TMP/zip/imgDOT.dmg" "$RES/$ICON.icns"
+rm -f "${DMG%.dmg}.zip"
+ditto -c -k --sequesterRsrc "$TMP/zip/imgDOT.dmg" "${DMG%.dmg}.zip"
+echo "Creati: $DMG e .zip"

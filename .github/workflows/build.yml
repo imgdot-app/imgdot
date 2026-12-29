@@ -17,7 +17,7 @@ jobs:
       - run: zsh macos/build.sh pacchetto
       - run: node scripts/check.mjs dist/imgDOT.app/Contents/Resources/node dist/imgDOT.app/Contents/Resources/app
       - uses: actions/upload-artifact@v5
-        with: { name: pacchetto-mac, path: dist/*.dmg }
+        with: { name: pacchetto-mac, path: "dist/*.dmg\ndist/*.zip" }
       # Schermate vere, da guardare prima di pubblicare.
       - run: zsh macos/preview.sh
         continue-on-error: true
