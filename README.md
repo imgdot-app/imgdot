@@ -1,0 +1,65 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo-light.svg" alt="imgDOT" width="320">
+  </picture>
+</p>
+
+Create and edit images with AI on your own computer. No account, no subscription: once a model is installed, it works offline.
+
+*[Leggi in italiano](README.it.md)*
+
+- **Several models, one app.** Install, switch and remove them from the app.
+- **Advice for your computer.** imgDOT checks your memory and graphics card and tells you which models suit it, before you download anything.
+- **Training.** Teach a model your own style from a handful of images. They never leave your computer.
+- **Five languages.** English, Italian, Spanish, French and German.
+
+## Models
+
+| Model | Good at | Edits images | Trainable | Download | License |
+| --- | --- | --- | --- | --- | --- |
+| FLUX.2 klein 4B | A bit of everything | Yes | Yes | 5.4 GB | Apache 2.0 |
+| Z-Image Turbo | Realistic photos, lettering | No | Yes | 6.7 GB | Apache 2.0 |
+| DreamShaper 8 | Illustration, light on memory | No | No | 2.1 GB | CreativeML OpenRAIL-M |
+| Stable Diffusion XL | Many artistic styles | No | No | 7.3 GB | OpenRAIL++-M |
+| ERNIE-Image Turbo | Layouts, posters | No | No | 7.5 GB | Apache 2.0 |
+
+So far only FLUX.2 klein has been measured on real hardware (Apple M2, 8 GB). The requirements shown for the others are estimates.
+
+## Requirements
+
+| | Mac | Windows |
+| --- | --- | --- |
+| System | macOS 26 or later, Apple Silicon | Windows 10 or 11, 64-bit |
+| Memory | 8 GB or more | 8 GB or more; a graphics card with Vulkan is strongly recommended |
+| Training | Included | NVIDIA graphics card |
+
+## Install
+
+Get the latest version from the [Releases page](https://github.com/imgdot-app/imgdot/releases).
+
+The packages are not signed with a paid developer certificate, so your system asks for confirmation the first time:
+
+- **Mac**: drag imgDOT to Applications and open it. When macOS blocks it, go to System Settings → Privacy & Security and choose *Open Anyway*.
+- **Windows**: if SmartScreen appears, choose *More info* → *Run anyway*.
+
+## Your files
+
+Images, models and trainings are kept in `~/Library/Application Support/imgDOT` on Mac and `%LOCALAPPDATA%\imgDOT` on Windows.
+imgDOT goes online only to download what you choose to install, from Hugging Face, GitHub and the Python package indexes.
+
+## Run from source
+
+You need [Node.js](https://nodejs.org) 20.11 or later.
+
+```sh
+node scripts/fetch.mjs   # downloads the image engine
+npm start                # then open http://127.0.0.1:4188
+npm test
+```
+
+`npm run build:mac` creates the Mac app and `windows/build.ps1` the Windows one. Developer notes, in Italian, are in [docs/SVILUPPO.md](docs/SVILUPPO.md).
+
+## License
+
+The code is released under the [MIT license](LICENSE). Models and bundled components have [their own](THIRD-PARTY.md).

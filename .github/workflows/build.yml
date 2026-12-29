@@ -1,0 +1,53 @@
+# Prove a ogni modifica; con un'etichetta v1.2.3 crea anche i pacchetti e li allega a una bozza di release.
+name: build
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    strategy: { fail-fast: false, matrix: { os: [macos-26, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm test
+  mac:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: node scripts/fetch.mjs pacchetto
+      - run: zsh macos/build.sh pacchetto
+      - run: node scripts/check.mjs dist/imgDOT.app/Contents/Resources/node dist/imgDOT.app/Contents/Resources/app
+      - uses: actions/upload-artifact@v5
+        with: { name: mac, path: dist/*.dmg }
+  windows:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - run: ./windows/build.ps1
+      - run: node scripts/check.mjs dist/imgDOT/app/node.exe dist/imgDOT/app
+      - uses: actions/upload-artifact@v5
+        with: { name: windows, path: "dist/*.zip\ndist/*.exe" }
+  release:
+    needs: [mac, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v6
+        with: { path: out, merge-multiple: true }
+      # Una bozza: la pubblica una persona, dopo aver provato i pacchetti.
+      - run: gh release create "$GITHUB_REF_NAME" out/* --draft --title "imgDOT ${GITHUB_REF_NAME#v}" --generate-notes -R "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: "${{ github.token }}" }

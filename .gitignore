@@ -1,0 +1,18 @@
+# Dati personali: non devono mai finire nel repository
+/data/
+/models/
+/catalog.local.json
+/training/*
+!/training/*.py
+!/training/requirements-*.txt
+/brand/proposte/
+
+# Parti scaricate o create
+/engine/
+/engine-cpu/
+/dist/
+*.app
+/windows/bin/
+/windows/obj/
+__pycache__/
+.DS_Store
