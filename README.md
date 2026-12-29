@@ -36,6 +36,8 @@ So far only FLUX.2 klein has been measured on real hardware (Apple M2, 8 GB). Th
 
 ## Install
 
+> The first release is being tested, on Windows in particular. Until it appears on the Releases page, you can [run imgDOT from source](#run-from-source).
+
 Get the latest version from the [Releases page](https://github.com/imgdot-app/imgdot/releases).
 
 The packages are not signed with a paid developer certificate, so your system asks for confirmation the first time:
