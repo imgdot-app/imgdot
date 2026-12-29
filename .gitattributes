@@ -1,0 +1,3 @@
+# Stesse righe a capo su ogni sistema, anche nei pacchetti creati su Windows.
+* text=auto eol=lf
+*.ico binary

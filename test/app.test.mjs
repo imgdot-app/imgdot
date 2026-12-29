@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -219,7 +220,7 @@ test('rifiuta richieste non valide o provenienti da altri siti', async () => {
     assert.equal((await generate(bad)).status, 400, JSON.stringify(bad));
   }
   assert.equal((await api('GET', '/api/chats', undefined, { origin: 'http://evil.test' })).status, 403);
-  const rebound = await new Promise((r) => http.get(`${url}/api/chats`, { headers: { host: 'evil.test' } }, (x) => r(x.statusCode)));
+  const rebound = await new Promise((r) => http.get(`${url}/api/chats`, { agent: false, headers: { host: 'evil.test' } }, (x) => { x.resume(); r(x.statusCode); }));
   assert.equal(rebound, 403);
   assert.equal((await fetch(`${url}/..%2fpackage.json`)).status, 404);
   assert.equal((await fetch(`${url}/api/uploads`, { method: 'POST', body: '<svg onload=alert(1)>' })).status, 415);
@@ -344,7 +345,7 @@ test('installazione: riprende da un file parziale, verifica l’impronta, segue 
 
 test('lingue: stesse voci, stessi segnaposto, nessun testo mancante nel codice', async () => {
   const dir = path.join(root, 'web/lang'), all = {};
-  for (const f of fs.readdirSync(dir)) all[f] = (await import(path.join(dir, f))).default;
+  for (const f of fs.readdirSync(dir)) all[f] = (await import(pathToFileURL(path.join(dir, f)))).default;
   const marks = (v) => [...new Set(JSON.stringify(v).match(/\{\w+\}/g))].sort().join();
   for (const [f, words] of Object.entries(all)) {
     assert.deepEqual(Object.keys(words).sort(), Object.keys(all['en.js']).sort(), f);
