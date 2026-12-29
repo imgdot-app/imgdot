@@ -8,7 +8,7 @@ Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
 
 node "$root\scripts\fetch.mjs" pacchetto
 if ($LASTEXITCODE) { throw 'Download delle parti non riuscito' }
-dotnet publish "$PSScriptRoot\imgDOT.csproj" -c Release -o $out
+dotnet publish "$PSScriptRoot\imgDOT.csproj" -c Release -o $out -p:Version=$version
 if ($LASTEXITCODE) { throw 'Compilazione non riuscita' }
 
 # Solo ciò che serve a funzionare, elencato per nome: niente dati o modelli di chi crea il pacchetto.

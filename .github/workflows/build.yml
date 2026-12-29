@@ -26,7 +26,14 @@ jobs:
       - run: zsh macos/build.sh pacchetto
       - run: node scripts/check.mjs dist/imgDOT.app/Contents/Resources/node dist/imgDOT.app/Contents/Resources/app
       - uses: actions/upload-artifact@v5
-        with: { name: mac, path: dist/*.dmg }
+        with: { name: pacchetto-mac, path: dist/*.dmg }
+      # Schermate vere, da guardare prima di pubblicare.
+      - run: zsh macos/preview.sh
+        continue-on-error: true
+        timeout-minutes: 4
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: schermate-mac, path: schermate, if-no-files-found: ignore }
   windows:
     needs: test
     if: github.event_name != 'pull_request'
@@ -39,7 +46,13 @@ jobs:
       - run: ./windows/build.ps1
       - run: node scripts/check.mjs dist/imgDOT/app/node.exe dist/imgDOT/app
       - uses: actions/upload-artifact@v5
-        with: { name: windows, path: "dist/*.zip\ndist/*.exe" }
+        with: { name: pacchetto-windows, path: "dist/*.zip\ndist/*.exe" }
+      - run: ./windows/preview.ps1
+        continue-on-error: true
+        timeout-minutes: 8
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: schermate-windows, path: schermate, if-no-files-found: ignore }
   release:
     needs: [mac, windows]
     if: startsWith(github.ref, 'refs/tags/v')
@@ -47,7 +60,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v6
-        with: { path: out, merge-multiple: true }
+        with: { path: out, pattern: pacchetto-*, merge-multiple: true }
       # Una bozza: la pubblica una persona, dopo aver provato i pacchetti.
       - run: gh release create "$GITHUB_REF_NAME" out/* --draft --title "imgDOT ${GITHUB_REF_NAME#v}" --generate-notes -R "$GITHUB_REPOSITORY"
         env: { GH_TOKEN: "${{ github.token }}" }

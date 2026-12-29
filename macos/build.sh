@@ -63,10 +63,21 @@ codesign --force --sign - --entitlements "$TMP/node.plist" "$RES/node"
 codesign --force --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 
-mkdir "$TMP/dmg"
-cp -R "$APP" "$TMP/dmg/"
-ln -s /Applications "$TMP/dmg/Applications"
+# La finestra del DMG: sfondo, icone al loro posto e icona del disco, preparati su un'immagine ancora scrivibile.
 DMG="$ROOT/dist/imgDOT-$VERSION-mac.dmg"
+swiftc "$ROOT/macos/dmg.swift" -o "$TMP/dmgtool"
+mkdir -p "$TMP/dmg/.background"
+cp -R "$APP" "$TMP/dmg/"
+cp "$ROOT/macos/dmg/background.tiff" "$TMP/dmg/.background/"
+ln -s /Applications "$TMP/dmg/Applications"
 rm -f "$DMG"
-hdiutil create -quiet -volname imgDOT -srcfolder "$TMP/dmg" -format UDZO "$DMG"
+hdiutil create -quiet -volname imgDOT -srcfolder "$TMP/dmg" -fs HFS+ -format UDRW "$TMP/rw.dmg"
+VOL=$(hdiutil attach "$TMP/rw.dmg" -nobrowse -noautoopen | awk -F'\t' '/\/Volumes\// { print $NF }')
+"$TMP/dmgtool" icona "$VOL" "$RES/$ICON.icns"
+"$TMP/dmgtool" finestra "$VOL"
+rm -rf "$VOL/.fseventsd" "$VOL/.Trashes"
+sync
+for i in 1 2 3 4 5; do hdiutil detach -quiet "$VOL" && break; sleep 1; done
+hdiutil convert -quiet "$TMP/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$DMG"
+"$TMP/dmgtool" icona "$DMG" "$RES/$ICON.icns" # resta finché il file non viaggia: scaricandolo, il browser non la conserva
 echo "Creato: $DMG"
