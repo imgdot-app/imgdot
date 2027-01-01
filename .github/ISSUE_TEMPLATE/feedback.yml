@@ -1,0 +1,8 @@
+name: I tried it / L'ho provata
+description: What worked, what didn't, what you'd like. Cosa va, cosa no, cosa vorresti.
+body:
+  - type: textarea
+    attributes: { label: "How did it go? / Com'è andata?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Computer", placeholder: "MacBook Air M2, 8 GB" }

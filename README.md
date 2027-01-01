@@ -5,14 +5,34 @@
   </picture>
 </p>
 
-Create and edit images with AI on your own computer. No account, no subscription: once a model is installed, it works offline.
+<h3 align="center">Create and edit images with AI on your own computer</h3>
 
-*[Leggi in italiano](README.it.md)*
+<p align="center">No account, no subscription. Once a model is installed, it works offline.</p>
+
+<p align="center">
+  <a href="https://github.com/imgdot-app/imgdot/releases/latest"><b>⬇ Download for Mac or Windows</b></a> · <a href="#install">How to install</a> · <a href="README.it.md">Italiano</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/home-en.png" alt="imgDOT home screen: a prompt box with model, format and quality" width="900">
+</p>
+
+## Why imgDOT
 
 - **Several models, one app.** Install, switch and remove them from the app.
 - **Advice for your computer.** imgDOT checks your memory and graphics card and tells you which models suit it, before you download anything.
 - **Training.** Teach a model your own style from a handful of images. They never leave your computer.
 - **Five languages.** English, Italian, Spanish, French and German.
+
+## Get started
+
+1. **Download** imgDOT and open it.
+2. **Pick a model.** The app tells you which ones suit your computer.
+3. **Describe the image** you have in mind.
+
+<p align="center">
+  <img src="docs/images/models-en.png" alt="Models page: each model with its size, licence and whether it suits your computer" width="900">
+</p>
 
 ## Models
 
@@ -49,6 +69,10 @@ The packages are not signed with a paid developer certificate, so your system as
 
 Images, models and trainings are kept in `~/Library/Application Support/imgDOT` on Mac and `%LOCALAPPDATA%\imgDOT` on Windows.
 imgDOT goes online only to download what you choose to install, from Hugging Face, GitHub and the Python package indexes.
+
+## Feedback
+
+imgDOT is young: if you try it, [tell us how it went](https://github.com/imgdot-app/imgdot/issues/new/choose), especially on Windows. Your computer's model and memory help a lot.
 
 ## Run from source
 

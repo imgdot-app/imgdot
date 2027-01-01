@@ -1,13 +1,40 @@
 # imgDOT
 
-Crea e modifica immagini con l'intelligenza artificiale sul tuo computer. Niente account, niente abbonamento: installato un modello, funziona anche senza Internet.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo-light.svg" alt="" width="320">
+  </picture>
+</p>
 
-*[Read in English](README.md)*
+<h3 align="center">Crea e modifica immagini con l'intelligenza artificiale sul tuo computer</h3>
+
+<p align="center">Niente account, niente abbonamento. Installato un modello, funziona anche senza Internet.</p>
+
+<p align="center">
+  <a href="https://github.com/imgdot-app/imgdot/releases/latest"><b>⬇ Scarica per Mac o Windows</b></a> · <a href="#installazione">Come si installa</a> · <a href="README.md">English</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/home-it.png" alt="Schermata iniziale di imgDOT: la casella della descrizione con modello, formato e qualità" width="900">
+</p>
+
+## Perché imgDOT
 
 - **Più modelli, una sola app.** Si installano, si cambiano e si tolgono dall'app.
 - **Consigli per il tuo computer.** imgDOT controlla memoria e scheda grafica e ti dice quali modelli vanno bene prima di scaricarli.
 - **Training.** Insegna a un modello il tuo stile con poche immagini, che non lasciano mai il computer.
 - **Cinque lingue.** Italiano, inglese, spagnolo, francese e tedesco.
+
+## Per cominciare
+
+1. **Scarica** imgDOT e aprilo.
+2. **Scegli un modello.** L'app ti dice quali vanno bene per il tuo computer.
+3. **Descrivi l'immagine** che hai in mente.
+
+<p align="center">
+  <img src="docs/images/models-it.png" alt="Pagina Modelli: ogni modello con peso, licenza e compatibilità con il tuo computer" width="900">
+</p>
 
 ## Requisiti
 

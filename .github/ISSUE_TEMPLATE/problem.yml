@@ -1,0 +1,14 @@
+name: Something doesn't work / Qualcosa non funziona
+description: You can write in English or Italian. Puoi scrivere in italiano o in inglese.
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What happened? / Cosa è successo?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Computer", placeholder: "MacBook Air M2, 8 GB — Windows 11, RTX 3060, 16 GB" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "imgDOT version / Versione", placeholder: "1.0.1" }
+  - type: input
+    attributes: { label: "Model / Modello", placeholder: "FLUX.2 klein 4B" }
